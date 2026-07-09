@@ -1,0 +1,32 @@
+scenario_id: clean_miss
+
+fleet:
+  partition_version: "2026.07.01"
+  delta_v_reserve_mps: 2.5
+  contact_windows:
+    - start: "2026-07-09T10:00:00Z"
+      end: "2026-07-09T10:15:00Z"
+  exclusive_pairs:
+    - [thruster_a, thruster_b]
+
+maneuver_plan:
+  version: "2026.07.01"
+  burn_id: burn-clean-001
+  delta_v_mps: 0.4
+  start: "2026-07-09T10:02:00Z"
+  end: "2026-07-09T10:03:00Z"
+  thrusters: [thruster_a]
+  ephemeris_upload_deadline: "2026-07-09T07:30:00Z"
+
+thresholds:
+  miss_km_threshold: 1.0
+  pc_threshold: 0.0001
+  max_age_hours: 24.0
+  tca_buffer_hours: 2.0
+  closing_speed_cap_mps: 15000.0
+
+objects:
+  - id: SAT-201
+    tle_age_hours: 3.0
+  - id: DEBRIS-9
+    tle_age_hours: 8.0

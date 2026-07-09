@@ -1,0 +1,30 @@
+scenario_id: thruster_conflict
+
+fleet:
+  partition_version: "2026.07.01"
+  delta_v_reserve_mps: 2.5
+  contact_windows:
+    - start: "2026-07-09T10:00:00Z"
+      end: "2026-07-09T10:15:00Z"
+  exclusive_pairs:
+    - [thruster_a, thruster_b]
+
+maneuver_plan:
+  version: "2026.07.01"
+  burn_id: burn-bad-001
+  delta_v_mps: 0.8
+  start: "2026-07-09T10:02:00Z"
+  end: "2026-07-09T10:03:30Z"
+  thrusters: [thruster_a, thruster_b]
+  ephemeris_upload_deadline: "2026-07-09T09:40:00Z"
+
+thresholds:
+  miss_km_threshold: 1.0
+  pc_threshold: 0.0001
+  max_age_hours: 24.0
+  tca_buffer_hours: 2.0
+  closing_speed_cap_mps: 15000.0
+
+objects:
+  - id: SAT-301
+    tle_age_hours: 2.0

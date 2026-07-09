@@ -1,0 +1,12 @@
+{
+  "primary": "SAT-101",
+  "secondary": "DEBRIS-42",
+  "tca": "2026-07-09T12:30:00Z",
+  "miss_distance_km": 0.45,
+  "collision_probability": 0.0023,
+  "relative_speed_mps": 8200.0,
+  "covariance": [[1.2, 0.1], [0.1, 0.9]],
+  "hard_body_primary_km": 0.05,
+  "hard_body_secondary_km": 0.03,
+  "tle_age_hours": 36.0
+}

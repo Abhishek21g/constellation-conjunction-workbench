@@ -1,0 +1,40 @@
+scenario_id: demo_leo_cluster
+
+fleet:
+  partition_version: "2026.07.01"
+  delta_v_reserve_mps: 2.5
+  contact_windows:
+    - start: "2026-07-09T10:00:00Z"
+      end: "2026-07-09T10:15:00Z"
+  exclusive_pairs:
+    - [thruster_a, thruster_b]
+
+maneuver_plan:
+  version: "2026.07.01"
+  burn_id: burn-demo-001
+  delta_v_mps: 1.2
+  start: "2026-07-09T10:02:00Z"
+  end: "2026-07-09T10:04:00Z"
+  thrusters: [thruster_a]
+  ephemeris_upload_deadline: "2026-07-09T09:50:00Z"
+
+thresholds:
+  miss_km_threshold: 1.0
+  pc_threshold: 0.0001
+  max_age_hours: 24.0
+  tca_buffer_hours: 2.0
+  closing_speed_cap_mps: 15000.0
+
+objects:
+  - id: SAT-101
+    tle_age_hours: 2.0
+    hard_body_radius_km: 0.05
+  - id: SAT-102
+    tle_age_hours: 6.0
+    hard_body_radius_km: 0.05
+  - id: SAT-103
+    tle_age_hours: 4.0
+    hard_body_radius_km: 0.05
+  - id: DEBRIS-42
+    tle_age_hours: 36.0
+    hard_body_radius_km: 0.03
